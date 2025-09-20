@@ -3,8 +3,6 @@ using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Airbnb.Application.Services;
-using Airbnb.Domain.Repositories;
-using Airbnb.Infrastructure.Repositories;
 
 namespace Airbnb.Application
 {
@@ -18,7 +16,9 @@ namespace Airbnb.Application
 
             // Register service implementations
             services.AddScoped<IUserService, UserService>();
-            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IPropertyService, PropertyService>();
+            services.AddScoped<IBookingService, BookingService>();
+            services.AddScoped<IPaymentService, PaymentService>();
 
             return services;
         }
